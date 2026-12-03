@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Country &amp; Economy Explorer</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>Global Country &amp; Economy Explorer</h1>
+      <p class="subtitle">Filter, sort, and compare demographic and geographic metrics across the globe.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls Bar -->
+    <section class="controls-bar" aria-label="Filter and sort controls">
+      <div class="control-group control-search">
+        <label for="search-input" class="sr-only">Search countries or capitals</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search by country or capital..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="control-group">
+        <label for="region-select">Region</label>
+        <select id="region-select">
+          <option value="All">All</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="sort-select">Sort by</label>
+        <select id="sort-select">
+          <option value="population-desc">Population: High to Low</option>
+          <option value="area-desc">Area: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+      </div>
+
+      <button type="button" id="reset-filters-btn" class="btn-secondary">
+        Reset Filters
+      </button>
+    </section>
+
+    <!-- KPI Summary Strip -->
+    <section id="kpi-grid" class="kpi-grid" aria-label="Summary statistics">
+      <article class="kpi-card">
+        <span class="kpi-label">Countries Shown</span>
+        <strong id="kpi-count" class="kpi-value">0</strong>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Combined Population</span>
+        <strong id="kpi-population" class="kpi-value">0</strong>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Average Area (km²)</span>
+        <strong id="kpi-area" class="kpi-value">0</strong>
+      </article>
+    </section>
+
+    <!-- Results Grid & Empty State -->
+    <section aria-label="Country results">
+      <div id="country-grid" class="country-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden" role="status">
+        <h2>No matching countries found</h2>
+        <p>Try adjusting your search query or resetting the active region filter.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
